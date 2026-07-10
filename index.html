@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Peasy Math - Dunia Matematik Ceria KSSR Tahun 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            user-select: none;
+        }
+        .bounce-hover:hover {
+            transform: scale(1.05) translateY(-5px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .mart-item:active {
+            transform: scale(0.95);
+        }
+        /* Custom Scrollbar for Child Friendly UI */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B6B;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased overflow-x-hidden">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-40 px-4 py-3 flex justify-between items-center border-b-4 border-yellow-400">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="showScreen('home-screen')">
+            <span class="text-3xl">🚀</span>
+            <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">Easy Peasy Math</h1>
+        </div>
+        
+        <div id="student-status-bar" class="hidden flex items-center gap-3 md:gap-6 bg-yellow-100 px-4 py-1.5 rounded-full border-2 border-yellow-400 text-sm md:text-base">
+            <div class="flex items-center gap-1"><span class="text-xl">⭐</span> <span id="status-stars" class="font-bold text-yellow-700">0</span></div>
+            <div class="flex items-center gap-1"><span class="text-xl">🪙</span> <span id="status-coins" class="font-bold text-amber-600">0</span></div>
+            <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold px-3 py-0.5 rounded-full text-xs">LVL <span id="status-level">1</span></div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="toggleLanguage()" id="lang-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold px-3 py-1.5 rounded-xl shadow text-sm transition-transform active:scale-95">EN</button>
+            <button onclick="toggleAudio()" id="audio-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl shadow text-sm"><i class="fas fa-volume-up"></i></button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 max-w-6xl">
+        
+        <div id="mascot-container" class="bg-white rounded-2xl p-4 shadow-xl border-4 border-teal-400 mb-6 flex items-center gap-4 relative overflow-hidden transition-all transform animate-pulse">
+            <div class="text-5xl md:text-6xl animate-bounce" id="mascot-emoji">🐱</div>
+            <div>
+                <h4 class="font-bold text-teal-600 text-xs md:text-sm uppercase tracking-wide" id="mascot-title">Cikgu Comel Kata:</h4>
+                <p class="text-base md:text-lg font-medium text-slate-700 mt-0.5" id="mascot-bubble">Hai kawan-kawan! Jom kita mengembara ke Easy Peasy Town hari ini! Sila pilih menu di bawah! ✨</p>
+            </div>
+        </div>
+
+        <section id="home-screen" class="screen-view grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-3xl p-6 md:p-8 shadow-2xl flex flex-col justify-between text-white border-b-8 border-orange-500 relative overflow-hidden">
+                <div class="z-10">
+                    <span class="bg-white/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest text-orange-900">KSSR Matematik Tahun 1</span>
+                    <h2 class="text-4xl md:text-6xl font-black mt-4 leading-tight drop-shadow-md" id="home-title">Belajar Matematik Jadi Seronok!</h2>
+                    <p class="mt-2 text-lg md:text-xl text-orange-900 opacity-90" id="home-subtitle">Kembara ke Easy Peasy Town dan kumpul ganjaran hebat!</p>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-4 z-10">
+                    <button onclick="startLearning()" class="bg-rose-500 hover:bg-rose-600 text-white text-xl font-bold px-8 py-4 rounded-2xl shadow-lg border-b-4 border-rose-700 bounce-hover flex items-center gap-2">
+                        <span class="text-2xl">▶️</span> <span id="btn-start">Mula Belajar</span>
+                    </button>
+                    <button onclick="showScreen('game-town-screen')" class="bg-purple-600 hover:bg-purple-700 text-white text-xl font-bold px-8 py-4 rounded-2xl shadow-lg border-b-4 border-purple-800 bounce-hover flex items-center gap-2">
+                        <span class="text-2xl">🎮</span> <span id="btn-games">Permainan Town</span>
+                    </button>
+                </div>
+                <div class="absolute -right-10 -bottom-10 text-9xl opacity-20 transform rotate-12">📐</div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <button onclick="showScreen('practice-screen')" class="w-full bg-blue-400 hover:bg-blue-500 text-white text-lg font-bold p-4 rounded-2xl shadow-md border-b-4 border-blue-600 bounce-hover flex items-center gap-4">
+                    <span class="text-3xl bg-white/20 p-2 rounded-xl">📝</span>
+                    <span class="text-left"><b id="btn-practice">Latihan Infiniti</b><span class="block text-xs text-blue-900 font-normal opacity-75" id="desc-practice">Jana soalan automatik tanpa had</span></span>
+                </button>
+                <button onclick="triggerDailyChallenge()" class="w-full bg-emerald-400 hover:bg-emerald-500 text-white text-lg font-bold p-4 rounded-2xl shadow-md border-b-4 border-emerald-600 bounce-hover flex items-center gap-4">
+                    <span class="text-3xl bg-white/20 p-2 rounded-xl">🏆</span>
+                    <span class="text-left"><b id="btn-daily">Cabaran Harian</b><span class="block text-xs text-emerald-900 font-normal opacity-75" id="desc-daily">5 Misi khas setiap hari untuk bonus XP</span></span>
+                </button>
+                <button onclick="showScreen('rewards-screen')" class="w-full bg-pink-400 hover:bg-pink-500 text-white text-lg font-bold p-4 rounded-2xl shadow-md border-b-4 border-pink-600 bounce-hover flex items-center gap-4">
+                    <span class="text-3xl bg-white/20 p-2 rounded-xl">⭐</span>
+                    <span class="text-left"><b id="btn-rewards">Ganjaran & Kedai Pelekat</b><span class="block text-xs text-pink-900 font-normal opacity-75" id="desc-rewards">Lihat lencana & tukar hadiah anda</span></span>
+                </button>
+                <div class="grid grid-cols-2 gap-4 mt-2">
+                    <button onclick="showScreen('parents-dashboard')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold p-3 rounded-xl border-2 border-indigo-300 text-sm bounce-hover text-center">
+                        👨‍👩‍👧 <span id="btn-parents">Ibu Bapa</span>
+                    </button>
+                    <button onclick="showScreen('teachers-dashboard')" class="bg-teal-100 hover:bg-teal-200 text-teal-700 font-bold p-3 rounded-xl border-2 border-teal-300 text-sm bounce-hover text-center">
+                        👩‍🏫 <span id="btn-teachers">Portal Guru</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="game-town-screen" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-slate-700 flex items-center gap-2">🗺️ <span id="town-title">Easy Peasy Town Map</span></h3>
+                <button onclick="showScreen('home-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold"><i class="fas fa-arrow-left"></i> Kembali</button>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 p-4 bg-emerald-50 rounded-3xl border-4 border-emerald-200 shadow-inner">
+                <button onclick="loadTopicGame('numbers')" class="bg-white p-4 rounded-2xl border-4 border-blue-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🚂</span>
+                    <span class="font-bold text-blue-600 text-sm">Stesen Nombor</span>
+                    <span class="text-xs text-slate-400 mt-1">Mengenal Nombor</span>
+                </button>
+                <button onclick="loadTopicGame('counting')" class="bg-white p-4 rounded-2xl border-4 border-emerald-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🌳</span>
+                    <span class="font-bold text-emerald-600 text-sm">Hutan Mengira</span>
+                    <span class="text-xs text-slate-400 mt-1">Membilang Objek</span>
+                </button>
+                <button onclick="loadTopicGame('addition')" class="bg-white p-4 rounded-2xl border-4 border-red-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🍎</span>
+                    <span class="font-bold text-red-600 text-sm">Taman Epal (Tambah)</span>
+                    <span class="text-xs text-slate-400 mt-1">Konsep Tambah</span>
+                </button>
+                <button onclick="loadTopicGame('subtraction')" class="bg-white p-4 rounded-2xl border-4 border-indigo-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🎈</span>
+                    <span class="font-bold text-indigo-600 text-sm">Taman Belon (Tolak)</span>
+                    <span class="text-xs text-slate-400 mt-1">Konsep Tolak</span>
+                </button>
+                <button onclick="openEasyPeasyMart()" class="bg-white p-4 rounded-2xl border-4 border-amber-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🛒</span>
+                    <span class="font-bold text-amber-600 text-sm">Easy Peasy Mart</span>
+                    <span class="text-xs text-slate-400 mt-1">Wang Malaysia</span>
+                </button>
+                <button onclick="loadTopicGame('shapes')" class="bg-white p-4 rounded-2xl border-4 border-purple-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🏰</span>
+                    <span class="font-bold text-purple-600 text-sm">Istana Bentuk</span>
+                    <span class="text-xs text-slate-400 mt-1">Bentuk 2D & 3D</span>
+                </button>
+                <button onclick="loadTopicGame('time')" class="bg-white p-4 rounded-2xl border-4 border-cyan-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">⏰</span>
+                    <span class="font-bold text-cyan-600 text-sm">Menara Jam</span>
+                    <span class="text-xs text-slate-400 mt-1">Masa & Waktu</span>
+                </button>
+                <button onclick="loadTopicGame('measurement')" class="bg-white p-4 rounded-2xl border-4 border-orange-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🦁</span>
+                    <span class="font-bold text-orange-600 text-sm">Zoo Ukuran</span>
+                    <span class="text-xs text-slate-400 mt-1">Ukuran & Timbangan</span>
+                </button>
+                <button onclick="loadTopicGame('patterns')" class="bg-white p-4 rounded-2xl border-4 border-rose-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🎂</span>
+                    <span class="font-bold text-rose-600 text-sm">Parti Corak</span>
+                    <span class="text-xs text-slate-400 mt-1">Lengkapkan Corak</span>
+                </button>
+                <button onclick="loadTopicGame('problems')" class="bg-white p-4 rounded-2xl border-4 border-violet-400 shadow-md bounce-hover text-center flex flex-col items-center">
+                    <span class="text-5xl mb-2">🚀</span>
+                    <span class="font-bold text-violet-600 text-sm">Planet Misi Minda</span>
+                    <span class="text-xs text-slate-400 mt-1">Penyelesaian Masalah</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="game-zone-screen" class="screen-view hidden">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-purple-400 p-6">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b-2 border-slate-100">
+                    <div>
+                        <span id="game-topic-badge" class="bg-purple-100 text-purple-700 font-bold px-3 py-1 rounded-full text-xs uppercase">Topik</span>
+                        <h3 id="game-question-title" class="text-xl md:text-2xl font-bold text-slate-800 mt-1">Sila jawab soalan di bawah:</h3>
+                    </div>
+                    <button onclick="showScreen('game-town-screen')" class="bg-red-500 hover:bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-sm transition-transform active:scale-95">Tutup Game</button>
+                </div>
+
+                <div id="game-workspace" class="min-h-[250px] bg-slate-50 rounded-2xl p-6 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 mb-6">
+                    </div>
+
+                <div id="game-options-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    </div>
+                
+                <div id="game-feedback" class="mt-4 hidden p-4 rounded-xl text-center font-bold text-lg"></div>
+            </div>
+        </section>
+
+        <section id="mart-screen" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-amber-600 flex items-center gap-2">🛒 <span>Easy Peasy Mart</span></h3>
+                <button onclick="showScreen('game-town-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold">Keluar Kedai</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 bg-white rounded-3xl p-6 shadow-md border-2 border-amber-200">
+                    <h4 class="font-bold text-slate-700 mb-4 border-b-2 pb-2">Rak Barangan</h4>
+                    <div id="mart-items-shelf" class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[450px] overflow-y-auto p-1">
+                        </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-3xl p-6 border-4 border-amber-400 shadow-md flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-lg mb-2 flex items-center gap-2">🛒 <span>Troli Saya</span></h4>
+                        <div id="cart-list" class="space-y-2 max-h-[180px] overflow-y-auto mb-4 bg-white p-3 rounded-xl border border-amber-200">
+                            <p class="text-xs text-slate-400 text-center py-4">Troli kosong. Klik barang di sebelah!</p>
+                        </div>
+                        <div class="border-t-2 border-dashed border-amber-300 pt-2 flex justify-between font-bold text-lg text-amber-900">
+                            <span>Jumlah Harga:</span>
+                            <span id="cart-total-price">RM 0</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-amber-200">
+                        <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">Bayar Menggunakan Wang Tepat:</p>
+                        <div id="wallet-cash-options" class="grid grid-cols-3 gap-2 mb-3">
+                            <button onclick="payUsingCash(1)" class="bg-blue-500 text-white font-bold p-2 rounded shadow text-xs text-center border-b-2 border-blue-700 active:scale-95">RM1</button>
+                            <button onclick="payUsingCash(5)" class="bg-green-500 text-white font-bold p-2 rounded shadow text-xs text-center border-b-2 border-green-700 active:scale-95">RM5</button>
+                            <button onclick="payUsingCash(10)" class="bg-red-500 text-white font-bold p-2 rounded shadow text-xs text-center border-b-2 border-red-700 active:scale-95">RM10</button>
+                        </div>
+                        <button onclick="checkoutCart()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-2xl border-b-4 border-orange-700 shadow-lg transition-transform active:scale-95">
+                            Sahkan Pembayaran 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice-screen" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-blue-600 flex items-center gap-2">📝 <span id="practice-title">Modul Latihan Infiniti KSSR</span></h3>
+                <button onclick="showScreen('home-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold">Menu Utama</button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-4 border-blue-400">
+                <div class="mb-4 flex flex-wrap gap-2 items-center justify-between">
+                    <span class="text-sm font-medium text-slate-500">Pilih Tahap Kesukaran:</span>
+                    <div class="flex gap-2">
+                        <button onclick="setDifficulty('easy')" id="diff-easy" class="px-3 py-1 bg-green-500 text-white rounded-full text-xs font-bold shadow">Mudah</button>
+                        <button onclick="setDifficulty('medium')" id="diff-medium" class="px-3 py-1 bg-slate-200 text-slate-700 rounded-full text-xs font-bold">Sederhana</button>
+                        <button onclick="setDifficulty('hard')" id="diff-hard" class="px-3 py-1 bg-slate-200 text-slate-700 rounded-full text-xs font-bold">Sukar</button>
+                    </div>
+                </div>
+
+                <div id="practice-card-box" class="bg-blue-50/50 rounded-2xl p-6 min-h-[200px] flex flex-col items-center justify-center text-center border border-blue-100 mb-6">
+                    </div>
+
+                <div id="practice-options" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="rewards-screen" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-pink-600 flex items-center gap-2">⭐ <span id="rewards-title">Ganjaran & Koleksi Pelekat</span></h3>
+                <button onclick="showScreen('home-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold">Kembali</button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-200">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-yellow-50 p-4 rounded-xl text-center border border-yellow-200 shadow-sm">
+                        <span class="text-3xl">🏅</span>
+                        <h5 class="text-xs text-slate-400 mt-1 uppercase font-bold">Lencana XP</h5>
+                        <p id="reward-badge-count" class="text-lg font-bold text-yellow-700">Tahap Rendah</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl text-center border border-purple-200 shadow-sm">
+                        <span class="text-3xl">🎨</span>
+                        <h5 class="text-xs text-slate-400 mt-1 uppercase font-bold">Pelekat Dibuka</h5>
+                        <p id="reward-sticker-count" class="text-lg font-bold text-purple-700">0 / 12</p>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-slate-700 mb-3 text-lg">Album Pelekat Saya (Ganjaran Level)</h4>
+                <div id="sticker-album-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    </div>
+            </div>
+        </section>
+
+        <section id="parents-dashboard" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-indigo-700 flex items-center gap-2">👨‍👩‍👧 <span>Dashboard Pemantauan Ibu Bapa</span></h3>
+                <button onclick="showScreen('home-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold">Menu</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-indigo-100 md:col-span-2">
+                    <h4 class="font-bold text-slate-700 mb-4 flex items-center gap-2">📊 <span>Analisis Prestasi Pembelajaran</span></h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-600">Topik Nombor & Membilang</span><span class="font-bold text-indigo-600">85% Kuasai</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-indigo-500 h-3 rounded-full" style="width: 85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-600">Operasi Asas (Tambah/Tolak)</span><span class="font-bold text-amber-500">60% Sederhana</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-amber-500 h-3 rounded-full" style="width: 60%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-600">Pengurusan Wang & Masa</span><span class="font-bold text-emerald-600">90% Cemerlang</span></div>
+                            <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-emerald-50 h-3 rounded-full"><div class="bg-emerald-500 h-3 rounded-full" style="width: 90%"></div></div></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-100 flex justify-end">
+                        <button onclick="alert('Laporan PDF berjaya dijana dan dimuat turun!')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-sm shadow flex items-center gap-2">
+                            <i class="fas fa-file-pdf"></i> Muat Turun Laporan Kemajuan (.PDF)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 p-6 rounded-3xl border border-indigo-200 shadow-inner flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-indigo-900 mb-2">💡 Tips Untuk Ibu Bapa</h4>
+                        <p class="text-sm text-indigo-950/80 leading-relaxed">
+                            Anak anda menunjukkan minat yang tinggi dalam modul <b>Easy Peasy Mart</b>! Galakkan mereka mengira baki wang menggunakan syiling fizikal di rumah untuk memperkukuhkan pemahaman konseptual KSSR.
+                        </p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-indigo-100 mt-4 text-center">
+                        <span class="text-xs text-slate-400 block font-bold uppercase">Jumlah Masa Belajar Minggu Ini</span>
+                        <span class="text-2xl font-bold text-indigo-600">2 Jam 45 Minit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teachers-dashboard" class="screen-view hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-teal-700 flex items-center gap-2">👩‍🏫 <span>Portal Pengurusan Guru (KSSR)</span></h3>
+                <button onclick="showScreen('home-screen')" class="bg-slate-500 text-white px-4 py-2 rounded-xl text-sm font-bold">Menu</button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100">
+                <div class="flex justify-between items-center mb-4 pb-2 border-b">
+                    <h4 class="font-bold text-slate-700">Senarai Murid Kelas: <span class="text-teal-600">Tahun 1 Cerdik</span></h4>
+                    <button onclick="alert('Fungsi tambah murid baharu')" class="bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow"><i class="fas fa-plus"></i> Tambah Murid</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-xs font-bold uppercase border-b">
+                                <th class="p-3">Nama Murid</th>
+                                <th class="p-3">Level Capaian</th>
+                                <th class="p-3">Bintang Pengumpul</th>
+                                <th class="p-3">Status Tugasan</th>
+                                <th class="p-3 text-right">Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y text-slate-600">
+                            <tr>
+                                <td class="p-3 font-bold text-slate-800">Muhammad Ali</td>
+                                <td class="p-3"><span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-xs
